@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & Jobs 2026 — Data Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@400;700&family=Google+Sans+Text:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --g-blue:   #1A73E8;
+    --g-red:    #EA4335;
+    --g-yellow: #FBBC04;
+    --g-green:  #34A853;
+    --g-blue-light:  #E8F0FE;
+    --g-red-light:   #FCE8E6;
+    --g-yellow-light:#FEF9E3;
+    --g-green-light: #E6F4EA;
+    --g-text:   #202124;
+    --g-text2:  #5F6368;
+    --g-text3:  #80868B;
+    --g-border: #DADCE0;
+    --g-bg:     #F8F9FA;
+    --g-white:  #FFFFFF;
+    --g-surface:#FFFFFF;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(60,64,67,.1), 0 1px 3px rgba(60,64,67,.08);
+    --shadow-md: 0 1px 3px rgba(60,64,67,.12), 0 4px 12px rgba(60,64,67,.1);
+    --shadow-lg: 0 2px 6px rgba(60,64,67,.15), 0 8px 24px rgba(60,64,67,.1);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--g-bg);
+    color: var(--g-text);
+    font-family: 'Nunito Sans', 'Nunito', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── TOP NAV ── */
+  nav {
+    background: var(--g-white);
+    border-bottom: 1px solid var(--g-border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-dots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .dot { width:9px;height:9px;border-radius:50%; }
+  .d1{background:var(--g-blue);}
+  .d2{background:var(--g-red);}
+  .d3{background:var(--g-yellow);}
+  .d4{background:var(--g-green);}
+
+  .nav-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--g-text);
+  }
+
+  .nav-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--g-border);
+  }
+
+  .nav-subtitle {
+    font-size: 13px;
+    color: var(--g-text2);
+    font-weight: 500;
+  }
+
+  .nav-chip {
+    margin-left: auto;
+    background: var(--g-blue-light);
+    color: var(--g-blue);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #1A73E8 0%, #174EA6 100%);
+    padding: 64px 24px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.9);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.8);
+    max-width: 560px;
+    margin: 0 auto 32px;
+    font-weight: 400;
+  }
+
+  .hero-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 48px 0 24px;
+  }
+
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .si-blue   { background: var(--g-blue-light); }
+  .si-red    { background: var(--g-red-light); }
+  .si-yellow { background: var(--g-yellow-light); }
+  .si-green  { background: var(--g-green-light); }
+
+  .section-header h2 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--g-text);
+  }
+
+  .section-header p {
+    font-size: 13px;
+    color: var(--g-text2);
+    margin-top: 2px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--g-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--g-border);
+    padding: 24px;
+    transition: box-shadow 0.2s;
+  }
+
+  .card:hover { box-shadow: var(--shadow-md); }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--g-text2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  /* ── KPI GRID ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .kpi-card {
+    background: var(--g-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--g-border);
+    padding: 24px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .kpi-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+  .kpi-card .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--g-text2);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .kpi-card .kpi-num {
+    font-family: 'Nunito', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .kpi-card .kpi-desc {
+    font-size: 11px;
+    color: var(--g-text3);
+    line-height: 1.6;
+  }
+
+  .kpi-card .kpi-source {
+    font-size: 10px;
+    color: var(--g-border);
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  .kpi-card .kpi-stripe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .stripe-blue   { background: var(--g-blue); }
+  .stripe-red    { background: var(--g-red); }
+  .stripe-yellow { background: var(--g-yellow); }
+  .stripe-green  { background: var(--g-green); }
+
+  .num-blue   { color: var(--g-blue); }
+  .num-red    { color: var(--g-red); }
+  .num-yellow { color: var(--g-yellow); }
+  .num-green  { color: var(--g-green); }
+
+  /* ── CHART GRID ── */
+  .chart-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .chart-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 900px) {
+    .chart-grid-2 { grid-template-columns: 1fr; }
+    .chart-grid-3 { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .chart-grid-3 { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .chart-canvas-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  /* ── TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .data-table thead th {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--g-text2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px 16px;
+    background: var(--g-bg);
+    border-bottom: 1px solid var(--g-border);
+    text-align: left;
+  }
+
+  .data-table tbody tr {
+    border-bottom: 1px solid #F1F3F4;
+    transition: background 0.15s;
+  }
+
+  .data-table tbody tr:hover { background: #F8F9FA; }
+
+  .data-table td {
+    padding: 14px 16px;
+    vertical-align: middle;
+  }
+
+  .chip {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .chip-red    { background: var(--g-red-light);    color: #C5221F; }
+  .chip-yellow { background: var(--g-yellow-light); color: #B06000; }
+  .chip-green  { background: var(--g-green-light);  color: #137333; }
+  .chip-blue   { background: var(--g-blue-light);   color: #1A73E8; }
+
+  .mini-bar-wrap { width: 120px; }
+  .mini-bar-bg {
+    background: #F1F3F4;
+    border-radius: 100px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .mini-bar-fill {
+    height: 6px;
+    border-radius: 100px;
+    transition: width 1s ease;
+  }
+
+  /* ── WEF BANNER ── */
+  .wef-banner {
+    background: linear-gradient(135deg, #137333 0%, #0D652D 100%);
+    border-radius: var(--radius-lg);
+    padding: 40px 36px;
+    color: white;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 48px;
+    align-items: center;
+  }
+
+  @media(max-width:700px){
+    .wef-banner { grid-template-columns:1fr; gap:24px; }
+  }
+
+  .wef-main-num {
+    font-family: 'Nunito', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .wef-main-label {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .wef-desc {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    font-weight: 400;
+  }
+
+  .wef-sub-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .wef-sub-item {}
+  .wef-sub-item .wsn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .wef-sub-item .wsl {
+    font-size: 11px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── COMPARE GRID ── */
+  .compare-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media(max-width:700px){
+    .compare-2col { grid-template-columns:1fr; }
+  }
+
+  .compare-card {
+    background: var(--g-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--g-border);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .compare-header {
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ch-red    { background: var(--g-red-light);   color: #C5221F; border-bottom: 1px solid #FADAD9; }
+  .ch-green  { background: var(--g-green-light);  color: #137333; border-bottom: 1px solid #CEEAD6; }
+
+  .compare-list { padding: 8px 0; }
+
+  .compare-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid #F8F9FA;
+    align-items: start;
+    transition: background 0.15s;
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row:hover { background: #FAFAFA; }
+
+  .cr-job { font-size: 13px; font-weight: 700; color: var(--g-text); line-height: 1.3; }
+  .cr-why { font-size: 11px; color: var(--g-text2); line-height: 1.5; }
+
+  /* ── COUNTER GRID ── */
+  .counter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .counter-card {
+    background: var(--g-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--g-border);
+    box-shadow: var(--shadow-sm);
+    padding: 24px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .counter-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+  .cc-source {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--g-text3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .cc-num {
+    font-family: 'Nunito', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .cc-text {
+    font-size: 12px;
+    color: var(--g-text2);
+    line-height: 1.7;
+  }
+
+  /* ── INDIA GRID ── */
+  .india-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .india-stat-card {
+    background: var(--g-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--g-border);
+    box-shadow: var(--shadow-sm);
+    padding: 20px 18px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .india-stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+  .isc-num {
+    font-family: 'Nunito', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .isc-label { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .isc-sub   { font-size: 11px; color: var(--g-text2); line-height: 1.5; }
+
+  /* ── SKILL LIST ── */
+  .skill-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .skill-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 80px;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .skill-rank {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--g-text3);
+    text-align: center;
+  }
+
+  .skill-name { font-size: 13px; font-weight: 600; }
+
+  .skill-bar-wrap { display: flex; flex-direction: column; gap: 4px; }
+
+  .skill-bar-bg {
+    background: #F1F3F4;
+    border-radius: 100px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: var(--g-blue);
+  }
+
+  .skill-pct {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--g-blue);
+    text-align: right;
+  }
+
+  /* ── CAVEAT ── */
+  .caveat-card {
+    background: #FEF9E3;
+    border: 1px solid #F9E49B;
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-top: 24px;
+  }
+
+  .caveat-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+
+  .caveat-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #7A5200;
+    margin-bottom: 6px;
+  }
+
+  .caveat-card p {
+    font-size: 12px;
+    color: #6B4800;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--g-white);
+    border-top: 1px solid var(--g-border);
+    padding: 24px;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 11px;
+    color: var(--g-text3);
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  footer strong { color: var(--g-text2); }
+
+  /* ── REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── CHIP LABEL in header ── */
+  .source-label {
+    font-size: 11px;
+    color: var(--g-text3);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="logo-dots">
+      <div class="dot d1"></div><div class="dot d2"></div>
+      <div class="dot d3"></div><div class="dot d4"></div>
+    </div>
+    <span class="nav-title">AI & Jobs 2026</span>
+  </a>
+  <div class="nav-divider"></div>
+  <span class="nav-subtitle">Data Report</span>
+  <div class="nav-chip">Updated May 2026</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Research Synthesis · 10+ Sources</div>
+  <h1>AI's Real Impact on Jobs<br>— The Full Picture</h1>
+  <p>Numbers, charts, and counter-claims from Anthropic, WEF, Yale, MIT, Goldman Sachs, Stanford & NASSCOM</p>
+  <div class="hero-pills">
+    <span class="hero-pill">Anthropic Economic Index</span>
+    <span class="hero-pill">WEF Future of Jobs 2025</span>
+    <span class="hero-pill">Yale Budget Lab</span>
+    <span class="hero-pill">Stanford · MIT · Goldman</span>
+    <span class="hero-pill">India / NASSCOM</span>
+  </div>
+</div>
+
+<main>
+
+  <!-- ══ SECTION 1: TOP LINE KPIs ══ -->
+  <div class="section-header reveal">
+    <div class="section-icon si-blue">📊</div>
+    <div>
+      <h2>The Top-Line Numbers</h2>
+      <p class="source-label">Key data points from major research reports</p>
+    </div>
+  </div>
+
+  <div class="kpi-grid reveal">
+    <div class="kpi-card">
+      <div class="kpi-stripe stripe-red"></div>
+      <div class="kpi-label">AI-cited layoffs · USA · 2025</div>
+      <div class="kpi-num num-red">55K</div>
+      <div class="kpi-desc">Jobs where AI was the stated reason. Out of 1.2M total U.S. layoffs in 2025.</div>
+      <div class="kpi-source">CHALLENGER, GRAY & CHRISTMAS</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-stripe stripe-yellow"></div>
+      <div class="kpi-label">% of all 2025 layoffs attributed to AI</div>
+      <div class="kpi-num num-yellow">4.5%</div>
+      <div class="kpi-desc">The vast majority of layoffs cited cost-cutting, restructuring, or right-sizing — not AI.</div>
+      <div class="kpi-source">CHALLENGER, GRAY & CHRISTMAS</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-stripe stripe-red"></div>
+      <div class="kpi-label">Global tech jobs lost · Q1 2026</div>
+      <div class="kpi-num num-red">78K</div>
+      <div class="kpi-desc">Globally in Q1 2026. 75% in the U.S. Nearly 3× Q1 2025's 29,845 figure.</div>
+      <div class="kpi-source">NIKKEI ASIA / LAYOFFS.FYI</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-stripe stripe-yellow"></div>
+      <div class="kpi-label">Hiring decline · ages 22–25 · high-exposure roles</div>
+      <div class="kpi-num num-yellow">−14%</div>
+      <div class="kpi-desc">Drop in new job entry for young workers in high-AI-exposure roles since late 2022. No decline seen for workers 25+.</div>
+      <div class="kpi-source">STANFORD · BRYNJOLFSSON ET AL. 2025</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-stripe stripe-red"></div>
+      <div class="kpi-label">Young coders · hiring decline</div>
+      <div class="kpi-num num-red">−20%</div>
+      <div class="kpi-desc">Steeper fall for software developers aged 22–25 specifically — the sharpest single-occupation signal found.</div>
+      <div class="kpi-source">STANFORD ADP PAYROLL DATA</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-stripe stripe-green"></div>
+      <div class="kpi-label">Executives: no AI employment impact</div>
+      <div class="kpi-num num-green">90%</div>
+      <div class="kpi-desc">Over 90% of ~6,000 senior executives across US, UK, Germany & Australia said AI had no employment effect in 3 years.</div>
+      <div class="kpi-source">NBER WP 34836 · YOTZOV ET AL.</div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 2: THEORETICAL VS OBSERVED ══ -->
+  <div class="section-header reveal" style="margin-top:56px;">
+    <div class="section-icon si-blue">🔬</div>
+    <div>
+      <h2>Theoretical vs. Observed AI Exposure</h2>
+      <p class="source-label">Anthropic's Economic Index · Massenkoff & McCrory, March 2026</p>
+    </div>
+  </div>
+
+  <div class="chart-grid-2 reveal">
+    <div class="card">
+      <div class="card-title">Exposure by Sector — Theoretical vs. Actual</div>
+      <p style="font-size:12px;color:var(--g-text2);margin-bottom:20px;line-height:1.6;">
+        <strong>The gap is the story.</strong> AI can theoretically replace most tasks in these sectors, but actual observed usage is a fraction of that. Based on real Claude usage data — not surveys.
+      </p>
+      <div class="chart-canvas-wrap" style="height:320px;">
+        <canvas id="exposureChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">What Claude Is Actually Used For (Claude.ai)</div>
+      <p style="font-size:12px;color:var(--g-text2);margin-bottom:20px;line-height:1.6;">
+        Software development dominates real usage. The AI "apocalypse" is concentrated in one sector — not economy-wide.
+      </p>
+      <div class="chart-canvas-wrap" style="height:320px;">
+        <canvas id="usageDonut"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 3: MOST AT-RISK JOBS ══ -->
+  <div class="section-header reveal" style="margin-top:48px;">
+    <div class="section-icon si-red">⚠️</div>
+    <div>
+      <h2>Most At-Risk Occupations</h2>
+      <p class="source-label">Observed AI exposure % · Anthropic / Massenkoff & McCrory 2026</p>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-title">Observed AI Exposure by Occupation</div>
+    <div style="margin-bottom:20px;">
+      <span class="chip chip-red" style="margin-right:8px;">65%+ = HIGH RISK</span>
+      <span class="chip chip-yellow" style="margin-right:8px;">50–65% = MEDIUM</span>
+      <span class="chip chip-green">Under 50% = LOWER</span>
+    </div>
+    <div class="chart-canvas-wrap" style="height:340px;">
+      <canvas id="riskBarChart"></canvas>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-top:20px;">
+    <div class="card-title">Occupation Risk Table</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Occupation</th>
+          <th>Observed Exposure</th>
+          <th>Visual</th>
+          <th>Risk Level</th>
+        </tr>
+      </thead>
+      <tbody id="riskTableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- ══ SECTION 4: LAYOFF REALITY CHECK ══ -->
+  <div class="section-header reveal" style="margin-top:56px;">
+    <div class="section-icon si-yellow">🔍</div>
+    <div>
+      <h2>The Layoff Reality Check</h2>
+      <p class="source-label">Are companies really cutting because of AI?</p>
+    </div>
+  </div>
+
+  <div class="chart-grid-2 reveal">
+    <div class="card">
+      <div class="card-title">Breakdown of 1.2M U.S. Layoffs in 2025</div>
+      <p style="font-size:12px;color:var(--g-text2);margin-bottom:20px;line-height:1.6;">
+        AI was cited as the cause for only 4.5% of all 2025 layoffs. Most cuts are driven by restructuring, overhiring correction, and investor pressure.
+      </p>
+      <div class="chart-canvas-wrap" style="height:280px;">
+        <canvas id="layoffPie"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Tech Layoffs by Quarter (2023–2026)</div>
+      <p style="font-size:12px;color:var(--g-text2);margin-bottom:20px;line-height:1.6;">
+        Q1 2026 saw a sharp spike — but context matters. Much of this is attributed to capex reallocation toward AI infrastructure, not pure AI displacement.
+      </p>
+      <div class="chart-canvas-wrap" style="height:280px;">
+        <canvas id="layoffTrend"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- COUNTER CLAIMS -->
+  <div class="section-header reveal" style="margin-top:48px;">
+    <div class="section-icon si-green">⚖️</div>
+    <div>
+      <h2>The Counter-Claims — What Skeptics Say</h2>
+      <p class="source-label">Yale, Deutsche Bank, NBER, MIT, and more push back on the AI doom narrative</p>
+    </div>
+  </div>
+
+  <div class="counter-grid reveal">
+    <div class="counter-card">
+      <div class="cc-source">Yale Budget Lab · Oct 2025</div>
+      <div class="cc-num num-green">~0%</div>
+      <div class="cc-text">No measurable economy-wide increase in unemployment for high-exposure workers since ChatGPT launched. Occupational mix changed by barely 1 percentage point — slower than the dot-com era.</div>
+    </div>
+    <div class="counter-card">
+      <div class="cc-source">New York WARN Act · 2025–26</div>
+      <div class="cc-num num-blue">0/160</div>
+      <div class="cc-text">Zero out of 160 companies filing mass-layoff notices in NY — including Amazon and Goldman Sachs — checked the "AI cause" box. (Wired investigation)</div>
+    </div>
+    <div class="counter-card">
+      <div class="cc-source">NBER · 6,000 Executives</div>
+      <div class="cc-num num-green">89%</div>
+      <div class="cc-text">89% of senior executives across US, UK, Germany & Australia reported AI had zero measurable impact on labor productivity over 3 years.</div>
+    </div>
+    <div class="counter-card">
+      <div class="cc-source">Deutsche Bank · Jan 2026</div>
+      <div class="cc-num" style="color:var(--g-yellow);font-family:'Nunito',sans-serif;font-size:30px;font-weight:800;line-height:1;margin-bottom:10px;">"AI Washing"</div>
+      <div class="cc-text">Deutsche Bank analysts warned: "AI redundancy washing will be a significant feature of 2026" — companies blaming AI for cuts with other causes.</div>
+    </div>
+    <div class="counter-card">
+      <div class="cc-source">MIT · David Autor · 2025</div>
+      <div class="cc-num num-blue">≠</div>
+      <div class="cc-text">The "Exposure Fallacy": capability ≠ deployment ≠ job losses. Automating tasks can elevate human expertise, not just replace it. AI cannot create senior workers from nothing.</div>
+    </div>
+    <div class="counter-card">
+      <div class="cc-source">Jevons Paradox · Apollo Research</div>
+      <div class="cc-num num-green">↑↑</div>
+      <div class="cc-text">More efficient tools historically increase labor demand. ATMs increased the number of bank tellers for 20 years. AI may create more AI-augmented roles than it displaces.</div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 5: WEF BANNER ══ -->
+  <div class="section-header reveal" style="margin-top:56px;">
+    <div class="section-icon si-green">🌍</div>
+    <div>
+      <h2>Global Net Jobs Forecast by 2030</h2>
+      <p class="source-label">WEF Future of Jobs Report 2025 · 1,000+ employers · 14M workers · 55 economies</p>
+    </div>
+  </div>
+
+  <div class="wef-banner reveal">
+    <div>
+      <div class="wef-main-num">+78M</div>
+      <div class="wef-main-label">Net New Jobs by 2030</div>
+    </div>
+    <div class="wef-desc">
+      The WEF projects <strong style="color:white;">170 million new roles</strong> will be created while <strong style="color:white;">92 million are displaced</strong> — a net gain of 78 million jobs globally. AI is expected to be the single largest creator of new jobs (+11M), while also displacing 9M — a net +2M from AI alone. <br><br>
+      However, <strong style="color:white;">39% of current skills</strong> will be transformed or outdated by 2030. The winners are those who upskill.
+    </div>
+    <div class="wef-sub-stats">
+      <div class="wef-sub-item">
+        <div class="wsn">170M</div><div class="wsl">Jobs Created</div>
+      </div>
+      <div class="wef-sub-item">
+        <div class="wsn">92M</div><div class="wsl">Jobs Displaced</div>
+      </div>
+      <div class="wef-sub-item">
+        <div class="wsn">22%</div><div class="wsl">Jobs Disrupted</div>
+      </div>
+      <div class="wef-sub-item">
+        <div class="wsn">39%</div><div class="wsl">Skills Outdated</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 6: SAFE VS AT RISK ══ -->
+  <div class="section-header reveal" style="margin-top:56px;">
+    <div class="section-icon si-red">🔄</div>
+    <div>
+      <h2>At Risk vs. Future-Proof Careers</h2>
+      <p class="source-label">WEF, Anthropic, Goldman Sachs, MIT — converging evidence</p>
+    </div>
+  </div>
+
+  <div class="compare-2col reveal">
+    <div class="compare-card">
+      <div class="compare-header ch-red">⚠ High Risk — Declining (WEF 2025)</div>
+      <div class="compare-list" id="riskList"></div>
+    </div>
+    <div class="compare-card">
+      <div class="compare-header ch-green">✅ Future-Proof — Resilient Careers</div>
+      <div class="compare-list" id="safeList"></div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 7: SKILLS ══ -->
+  <div class="section-header reveal" style="margin-top:56px;">
+    <div class="section-icon si-blue">🎓</div>
+    <div>
+      <h2>Top Rising Skills by 2030</h2>
+      <p class="source-label">WEF Future of Jobs 2025 · Fastest-growing in-demand skills</p>
+    </div>
+  </div>
+
+  <div class="chart-grid-2 reveal">
+    <div class="card">
+      <div class="card-title">Demand Growth Ranking</div>
+      <div class="skill-list" id="skillList"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Rising vs. Declining Skills — Demand Shift</div>
+      <p style="font-size:12px;color:var(--g-text2);margin-bottom:20px;line-height:1.6;">
+        Relative demand change projected by employers for 2025–2030. AI-adjacent skills grow fastest; clerical skills contract.
+      </p>
+      <div class="chart-canvas-wrap" style="height:320px;">
+        <canvas id="skillsChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SECTION 8: INDIA ══ -->
+  <div class="section-header reveal" style="margin-top:56px;">
+    <div class="section-icon si-yellow">🇮🇳</div>
+    <div>
+      <h2>India Spotlight</h2>
+      <p class="source-label">TCS · Infosys · NASSCOM · Stanford Global AI Index 2025</p>
+    </div>
+  </div>
+
+  <div class="india-stat-grid reveal">
+    <div class="india-stat-card">
+      <div class="isc-num num-blue">5.4M</div>
+      <div class="isc-label">IT Sector Workers</div>
+      <div class="isc-sub">India's IT workforce as of FY2023–24. Revenue grew; headcount growth stalled.</div>
+    </div>
+    <div class="india-stat-card">
+      <div class="isc-num num-red">12K</div>
+      <div class="isc-label">TCS Cuts · Jul 2025</div>
+      <div class="isc-sub">TCS cut ~2% of workforce. CEO: "skill mismatch," not AI productivity gains.</div>
+    </div>
+    <div class="india-stat-card">
+      <div class="isc-num num-red">−5.9%</div>
+      <div class="isc-label">Infosys Headcount Drop</div>
+      <div class="isc-sub">Infosys's largest-ever headcount decline in FY24 as revenues kept rising.</div>
+    </div>
+    <div class="india-stat-card">
+      <div class="isc-num num-red">−20%</div>
+      <div class="isc-label">Entry-Level IT Jobs</div>
+      <div class="isc-sub">EY estimates 20–25% drop in entry-level IT roles in India in 2025. Testing, L1 support worst hit.</div>
+    </div>
+    <div class="india-stat-card">
+      <div class="isc-num num-green">87%</div>
+      <div class="isc-label">Enterprise AI Adoption</div>
+      <div class="isc-sub">87% of Indian enterprises actively use AI. India's AI-skill penetration: 2.5× global average.</div>
+    </div>
+    <div class="india-stat-card">
+      <div class="isc-num num-green">1M+</div>
+      <div class="isc-label">AI Jobs Forecast 2026</div>
+      <div class="isc-sub">NASSCOM projects AI-related demand to cross 1 million — but only 16% of IT pros are AI-skilled today.</div>
+    </div>
+    <div class="india-stat-card">
+      <div class="isc-num num-green">+100%</div>
+      <div class="isc-label">Prompt Eng. Growth</div>
+      <div class="isc-sub">Near-100% YoY growth in prompt-engineering talent in India in 2025. AI engineering hiring up ~30%.</div>
+    </div>
+    <div class="india-stat-card">
+      <div class="isc-num num-blue">2.5×</div>
+      <div class="isc-label">Global AI Skill Average</div>
+      <div class="isc-sub">India's AI-skill penetration rate is 2.5× the global benchmark. Stanford Global AI Index 2025.</div>
+    </div>
+  </div>
+
+  <div class="chart-grid-2 reveal">
+    <div class="card">
+      <div class="card-title">India IT: Revenue Growth vs. Headcount Growth (Indexed)</div>
+      <p style="font-size:12px;color:var(--g-text2);margin-bottom:20px;">The decoupling: revenue keeps rising while headcount growth flatlines. This is the structural shift.</p>
+      <div class="chart-canvas-wrap" style="height:280px;">
+        <canvas id="indiaDecoupling"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">India IT: Risk vs. Opportunity</div>
+      <p style="font-size:12px;color:var(--g-text2);margin-bottom:20px;">The split: legacy roles contracting vs. AI-native roles growing. The gap must be bridged by reskilling.</p>
+      <div class="chart-canvas-wrap" style="height:280px;">
+        <canvas id="indiaRiskOpp"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="caveat-card reveal">
+    <div class="caveat-icon">⚠️</div>
+    <div>
+      <h4>Important Caveats — Read Before Sharing</h4>
+      <p>
+        <strong>Theoretical exposure ≠ actual job losses.</strong> MIT's own researchers explicitly state their figures are "not a prediction engine." Anthropic's data covers Claude only — missing Copilot, ChatGPT, Gemini, and specialized tools, so observed exposure understates true AI usage across all platforms. WEF 2030 projections and NASSCOM forecasts are estimates, not realized outcomes. The Yale Budget Lab and 89% of global executives surveyed by NBER found no significant AI-driven unemployment impact through 2025. Companies may also be using "AI" as a cover for cuts driven by post-pandemic right-sizing and investor pressure ("AI washing"). Headlines amplify the risk; the data is more nuanced.
+      </p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>
+    <strong>Sources:</strong> Anthropic Economic Index (Feb 2025 – Mar 2026) · Massenkoff & McCrory, Anthropic (Mar 5, 2026) · WEF Future of Jobs Report 2025 · Yale Budget Lab (Oct 2025 + updates) · Stanford Brynjolfsson et al. (Aug/Nov 2025) · MIT Iceberg Index (Nov 2025) · Goldman Sachs Briggs & Dong · NBER WP 34836 (Yotzov et al.) · NASSCOM FY26 · Challenger, Gray & Christmas · Deutsche Bank (Jan 2026) · Nikkei Asia / Layoffs.fyi
+  </p>
+</footer>
+
+<script>
+Chart.defaults.font.family = "'Nunito Sans', sans-serif";
+Chart.defaults.color = '#5F6368';
+
+// ── DATA ──
+const exposureData = {
+  sectors: ['Computer & Math','Business & Finance','Management','Office & Admin','Legal','Architecture & Eng','Arts & Media','Sales'],
+  theoretical: [94.3, 94.1, 86.2, 85.7, 83.4, 81.6, 80.9, 74.3],
+  observed:    [35.8, 28.4, 22.1, 34.3, 20.4, 18.7, 24.2, 26.9],
+};
+
+const riskJobs = [
+  { name: 'Computer Programmers',        pct: 74.5 },
+  { name: 'Customer Service Reps',       pct: 70.1 },
+  { name: 'Data Entry Keyers',           pct: 67.1 },
+  { name: 'Medical Records Specialists', pct: 66.7 },
+  { name: 'Market Research Analysts',    pct: 64.8 },
+  { name: 'Sales Reps (Wholesale/Mfg)', pct: 62.8 },
+  { name: 'Accountants & Auditors',      pct: 58.3 },
+  { name: 'Legal Assistants',            pct: 52.1 },
+  { name: 'Financial Analysts (Jr)',     pct: 49.6 },
+  { name: 'Graphic Designers (Jr)',      pct: 44.2 },
+];
+
+const topSkills = [
+  { name: 'AI & Big Data',            pct: 98 },
+  { name: 'Cybersecurity',            pct: 91 },
+  { name: 'Technology Literacy',      pct: 87 },
+  { name: 'Creative Thinking',        pct: 83 },
+  { name: 'Resilience & Agility',     pct: 79 },
+  { name: 'Curiosity & Learning',     pct: 76 },
+  { name: 'Leadership & Social',      pct: 72 },
+  { name: 'Analytical Thinking',      pct: 70 },
+  { name: 'Talent Management',        pct: 64 },
+  { name: 'Environmental Stewardship',pct: 58 },
+];
+
+const atRiskJobs = [
+  { job: 'Cashiers & Ticket Clerks',      why: 'Self-checkout & AI kiosks fully automate' },
+  { job: 'Admin & Executive Secretaries', why: 'Scheduling, filing, drafting — all AI-native' },
+  { job: 'Data Entry Keyers',             why: '67.1% observed exposure — highest non-coding role' },
+  { job: 'Bank Tellers',                  why: 'Digital banking replaced routine transactions' },
+  { job: 'Graphic Designers (Junior)',    why: 'Added to WEF fastest-declining list in 2025' },
+  { job: 'Customer Service Reps',         why: 'API automation doubled Nov \'25–Feb \'26' },
+  { job: 'Sales & Outreach Reps',         why: 'Business sales automation doubled in 3 months' },
+];
+
+const safeJobs = [
+  { job: 'Nurses & Care Workers',         why: 'Physical presence, licensed judgment, empathy' },
+  { job: 'Electricians & Plumbers',       why: 'Physical environments; robots can\'t do this' },
+  { job: 'AI/ML Engineers',               why: 'WEF top-5 fastest growing; demand > supply' },
+  { job: 'Cybersecurity Specialists',     why: 'AI expands attack surface — defenders needed more' },
+  { job: 'Teachers & Educators',          why: 'Mentorship, motivation — not replicable by AI' },
+  { job: 'Renewable Energy Engineers',    why: 'Physical + domain expertise + heavy regulation' },
+  { job: 'Senior Leadership / Strategy',  why: 'Vision, trust, ethics — firmly human territory' },
+];
+
+// ── RENDER TABLES & LISTS ──
+const tbody = document.getElementById('riskTableBody');
+riskJobs.forEach((j,i) => {
+  const isHigh   = j.pct >= 65;
+  const isMed    = j.pct >= 50 && j.pct < 65;
+  const chipCls  = isHigh ? 'chip-red' : isMed ? 'chip-yellow' : 'chip-green';
+  const barColor = isHigh ? '#EA4335' : isMed ? '#FBBC04' : '#34A853';
+  const label    = isHigh ? 'HIGH' : isMed ? 'MED' : 'LOWER';
+  tbody.innerHTML += `
+    <tr>
+      <td style="color:var(--g-text3);font-weight:700;">${String(i+1).padStart(2,'0')}</td>
+      <td style="font-weight:700;font-size:13px;">${j.name}</td>
+      <td><span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;color:${barColor};">${j.pct}%</span></td>
+      <td class="mini-bar-wrap">
+        <div class="mini-bar-bg">
+          <div class="mini-bar-fill" style="width:${j.pct}%;background:${barColor};"></div>
+        </div>
+      </td>
+      <td><span class="chip ${chipCls}">${label}</span></td>
+    </tr>`;
+});
+
+const riskListEl = document.getElementById('riskList');
+atRiskJobs.forEach(j => {
+  riskListEl.innerHTML += `
+    <div class="compare-row">
+      <div>
+        <div class="cr-job">${j.job}</div>
+      </div>
+      <div class="cr-why">${j.why}</div>
+    </div>`;
+});
+
+const safeListEl = document.getElementById('safeList');
+safeJobs.forEach(j => {
+  safeListEl.innerHTML += `
+    <div class="compare-row">
+      <div>
+        <div class="cr-job">${j.job}</div>
+      </div>
+      <div class="cr-why">${j.why}</div>
+    </div>`;
+});
+
+const skillListEl = document.getElementById('skillList');
+topSkills.forEach((s,i) => {
+  skillListEl.innerHTML += `
+    <div class="skill-row">
+      <span class="skill-rank">${i+1}</span>
+      <span class="skill-name">${s.name}</span>
+      <div class="skill-bar-wrap">
+        <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:${s.pct}%"></div></div>
+        <span class="skill-pct">${s.pct}%</span>
+      </div>
+    </div>`;
+});
+
+// ── CHARTS ──
+
+// 1. Exposure grouped bar
+new Chart(document.getElementById('exposureChart'), {
+  type: 'bar',
+  data: {
+    labels: exposureData.sectors,
+    datasets: [
+      {
+        label: 'Theoretical Exposure',
+        data: exposureData.theoretical,
+        backgroundColor: 'rgba(26,115,232,0.15)',
+        borderColor: 'rgba(26,115,232,0.4)',
+        borderWidth: 1,
+        borderRadius: 4,
+      },
+      {
+        label: 'Observed (Actual) Exposure',
+        data: exposureData.observed,
+        backgroundColor: 'rgba(26,115,232,0.85)',
+        borderColor: '#1A73E8',
+        borderWidth: 0,
+        borderRadius: 4,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { boxWidth: 12, padding: 16, font: { size: 12 } } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}%` } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 35 } },
+      y: { max: 100, ticks: { callback: v => v + '%', font: { size: 11 } }, grid: { color: '#F1F3F4' } }
+    }
+  }
+});
+
+// 2. Usage donut
+new Chart(document.getElementById('usageDonut'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Software Dev','Writing & Editing','Data Analysis','Customer Support','Legal/Admin','Arts & Design','Other'],
+    datasets: [{
+      data: [37, 10, 12, 9, 8, 7, 17],
+      backgroundColor: ['#1A73E8','#34A853','#FBBC04','#EA4335','#4285F4','#00BCD4','#E8F0FE'],
+      borderWidth: 2,
+      borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '62%',
+    plugins: {
+      legend: { position: 'right', labels: { boxWidth: 10, padding: 12, font: { size: 11 } } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw}%` } }
+    }
+  }
+});
+
+// 3. Risk horizontal bar
+new Chart(document.getElementById('riskBarChart'), {
+  type: 'bar',
+  data: {
+    labels: riskJobs.map(j => j.name),
+    datasets: [{
+      label: 'Observed AI Exposure %',
+      data: riskJobs.map(j => j.pct),
+      backgroundColor: riskJobs.map(j =>
+        j.pct >= 65 ? 'rgba(234,67,53,0.8)' :
+        j.pct >= 50 ? 'rgba(251,188,4,0.8)' :
+                      'rgba(52,168,83,0.75)'
+      ),
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` Exposure: ${ctx.raw}%` } }
+    },
+    scales: {
+      x: { max: 100, ticks: { callback: v => v + '%', font: { size: 11 } }, grid: { color: '#F1F3F4' } },
+      y: { grid: { display: false }, ticks: { font: { size: 12 } } }
+    }
+  }
+});
+
+// 4. Layoff pie
+new Chart(document.getElementById('layoffPie'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Restructuring / Cost-cut','Post-pandemic right-sizing','Investor pressure / margin','AI-cited layoffs'],
+    datasets: [{
+      data: [48, 30, 17.5, 4.5],
+      backgroundColor: ['#1A73E8','#4285F4','#80868B','#EA4335'],
+      borderWidth: 2,
+      borderColor: '#fff'
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '55%',
+    plugins: {
+      legend: { position: 'bottom', labels: { boxWidth: 10, padding: 10, font: { size: 11 } } },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw}%` } }
+    }
+  }
+});
+
+// 5. Layoff trend line
+new Chart(document.getElementById('layoffTrend'), {
+  type: 'line',
+  data: {
+    labels: ['Q1 23','Q2 23','Q3 23','Q4 23','Q1 24','Q2 24','Q3 24','Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26'],
+    datasets: [{
+      label: 'Tech Layoffs (thousands)',
+      data: [168, 52, 26, 18, 57, 22, 18, 25, 30, 20, 22, 28, 78],
+      borderColor: '#EA4335',
+      backgroundColor: 'rgba(234,67,53,0.07)',
+      borderWidth: 2.5,
+      pointBackgroundColor: '#EA4335',
+      pointRadius: 4,
+      tension: 0.35,
+      fill: true,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.raw}K layoffs` } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { ticks: { callback: v => v + 'K', font: { size: 11 } }, grid: { color: '#F1F3F4' } }
+    }
+  }
+});
+
+// 6. Skills radar / horizontal bar
+new Chart(document.getElementById('skillsChart'), {
+  type: 'bar',
+  data: {
+    labels: ['AI & Big Data','Cybersecurity','Creative Thinking','Analytical Thinking','Leadership','Data Entry','Clerical Skills','Basic Admin','Routine Coding','Manual Scheduling'],
+    datasets: [
+      {
+        label: 'Growing',
+        data: [42, 38, 30, 28, 24, 0, 0, 0, 0, 0],
+        backgroundColor: 'rgba(52,168,83,0.8)',
+        borderRadius: 4,
+      },
+      {
+        label: 'Declining',
+        data: [0, 0, 0, 0, 0, -28, -26, -24, -21, -18],
+        backgroundColor: 'rgba(234,67,53,0.75)',
+        borderRadius: 4,
+      }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { size: 11 } } },
+      tooltip: { callbacks: { label: ctx => ` ${Math.abs(ctx.raw)}% ${ctx.raw > 0 ? 'growth' : 'decline'}` } }
+    },
+    scales: {
+      x: {
+        ticks: { callback: v => Math.abs(v) + '%', font: { size: 10 } },
+        grid: { color: '#F1F3F4' }
+      },
+      y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+    }
+  }
+});
+
+// 7. India decoupling
+new Chart(document.getElementById('indiaDecoupling'), {
+  type: 'line',
+  data: {
+    labels: ['FY19','FY20','FY21','FY22','FY23','FY24','FY25','FY26'],
+    datasets: [
+      {
+        label: 'Revenue (indexed, FY19=100)',
+        data: [100, 108, 106, 128, 155, 170, 178, 186],
+        borderColor: '#1A73E8',
+        backgroundColor: 'rgba(26,115,232,0.06)',
+        borderWidth: 2.5,
+        pointRadius: 4,
+        tension: 0.4,
+        fill: true,
+      },
+      {
+        label: 'Headcount (indexed, FY19=100)',
+        data: [100, 104, 99, 118, 130, 122, 118, 121],
+        borderColor: '#EA4335',
+        backgroundColor: 'rgba(234,67,53,0.04)',
+        borderWidth: 2.5,
+        pointRadius: 4,
+        tension: 0.4,
+        fill: true,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { boxWidth: 10, padding: 12, font: { size: 11 } } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+      y: { ticks: { font: { size: 11 } }, grid: { color: '#F1F3F4' } }
+    }
+  }
+});
+
+// 8. India risk/opp bar
+new Chart(document.getElementById('indiaRiskOpp'), {
+  type: 'bar',
+  data: {
+    labels: ['Entry-level IT','Testing/QA','L1 Support','Basic Coding','AI Engineering','GCC Roles','Prompt Eng.','AI Product Mgmt'],
+    datasets: [{
+      label: 'Job Change %',
+      data: [-22, -30, -28, -18, 30, 22, 100, 45],
+      backgroundColor: d => d.raw > 0 ? 'rgba(52,168,83,0.8)' : 'rgba(234,67,53,0.8)',
+      backgroundColor: [
+        'rgba(234,67,53,0.8)',
+        'rgba(234,67,53,0.8)',
+        'rgba(234,67,53,0.8)',
+        'rgba(234,67,53,0.8)',
+        'rgba(52,168,83,0.8)',
+        'rgba(52,168,83,0.8)',
+        'rgba(52,168,83,0.8)',
+        'rgba(52,168,83,0.8)',
+      ],
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ` ${ctx.raw > 0 ? '+' : ''}${ctx.raw}%` } }
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 }, maxRotation: 30 } },
+      y: { ticks: { callback: v => v + '%', font: { size: 11 } }, grid: { color: '#F1F3F4' } }
+    }
+  }
+});
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.07 });
+revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
